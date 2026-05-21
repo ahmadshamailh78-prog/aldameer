@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أصداء خلف الصمت</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body,
+        html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f9;
+            overflow: hidden;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: #2c3e50;
+            padding: 18px 0;
+            text-align: center;
+            z-index: 1000;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        nav button {
+            background: none;
+            border: none;
+            color: #bdc3c7;
+            margin: 0 12px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            padding: 6px 14px;
+            transition: all 0.3s ease;
+        }
+
+        nav button:hover,
+        nav button.active {
+            color: #1abc9c;
+            border-bottom: 3px solid #1abc9c;
+        }
+
+        .pages-container {
+            width: 100%;
+            height: 100vh;
+            padding-top: 80px;
+            padding-bottom: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        section {
+            display: none;
+            width: 100%;
+            height: 100%;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 30px;
+        }
+
+        section.active {
+            display: flex;
+            animation: fadeIn 0.6s ease-in-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .image-placeholder {
+            width: 90%;
+            max-width: 600px;
+            height: 380px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 25px 0;
+        }
+
+        .image-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 12px;
+        }
+
+        .main-video {
+            width: 90%;
+            max-width: 750px;
+            aspect-ratio: 16 / 9;
+            border-radius: 12px;
+            outline: none;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            background-color: #000;
+        }
+
+        h1 {
+            color: #2c3e50;
+            font-size: 3.2rem;
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        h2 {
+            color: #34495e;
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        p {
+            max-width: 800px;
+            line-height: 1.9;
+            color: #555;
+            font-size: 1.35rem;
+            margin-bottom: 20px;
+        }
+
+        .features {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .feature-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            width: 210px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #34495e;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            border-top: 4px solid #1abc9c;
+        }
+
+        .feature-box:hover {
+            background-color: #1abc9c;
+            color: white;
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(26, 188, 156, 0.3);
+        }
+
+        .feature-box:hover .icon {
+            color: white;
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .icon {
+            font-size: 1.8rem;
+            color: #1abc9c;
+            background-color: #e8f8f5;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .index-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 25px;
+            width: 100%;
+            max-width: 900px;
+            margin-top: 10px;
+        }
+
+        .index-columns {
+            display: flex;
+            flex-direction: row;
+            gap: 30px;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .index-column {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            flex: 1;
+            max-width: 320px;
+        }
+
+        .index-item {
+            background: #fff;
+            padding: 12px 18px;
+            border-radius: 8px;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+            border-right: 5px solid #1abc9c;
+            transition: all 0.2s;
+            font-size: 1.05rem;
+            font-weight: bold;
+            color: #34495e;
+            text-align: right;
+        }
+
+        .index-item:hover {
+            background: #1abc9c;
+            color: white;
+            transform: translateX(-4px);
+        }
+
+        .index-image-container {
+            width: 100%;
+            max-width: 700px;
+            height: 240px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 10px;
+        }
+
+        .index-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 12px;
+        }
+
+        .controls {
+            position: fixed;
+            bottom: 25px;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 60px;
+            z-index: 1000;
+        }
+
+        .controls button {
+            background-color: #1abc9c;
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            transition: all 0.2s;
+        }
+
+        .controls button:hover {
+            background-color: #16a085;
+        }
+
+        .controls button:disabled {
+            background-color: #bdc3c7;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav id="navbar">
+        <button class="nav-btn active" onclick="navigateToPage(0)">أصداء خلف الصمت</button>
+        <button class="nav-btn" onclick="navigateToPage(1)">الفهرس</button>
+        <button class="nav-btn" onclick="navigateToPage(2)">ماهو الضمير؟</button>
+        <button class="nav-btn" onclick="navigateToPage(3)">صوتك الداخلي</button>
+        <button class="nav-btn" onclick="navigateToPage(4)">علامات يقظة الضمير</button>
+        <button class="nav-btn" onclick="navigateToPage(5)">الصراع الداخلي</button>
+        <button class="nav-btn" onclick="navigateToPage(6)">شرح توضيحي</button>
+        <button class="nav-btn" onclick="navigateToPage(7)">من الوعي إلى الفعل</button>
+    </nav>
+
+    <div class="pages-container">
+
+        <section class="page active">
+            <h1>أصداء خلف الصمت</h1>
+            <h2>ايقظ ضميرك. تصنع الفرق</h2>
+            <p>نزاهة | مسؤولية | وعي</p>
+            <div class="image-placeholder">
+                <img src="img1.jpeg" alt="أصداء خلف الصمت">
+            </div>
+        </section>
+
+        <section class="page">
+            <h2>الفهرس</h2>
+            <div class="index-wrapper">
+                <div class="index-columns">
+                    <div class="index-column">
+                        <div class="index-item" onclick="navigateToPage(2)">01 ماهو الضمير؟</div>
+                        <div class="index-item" onclick="navigateToPage(3)">02 صوتك الداخلي</div>
+                        <div class="index-item" onclick="navigateToPage(4)">03 علامات يقظة الضمير</div>
+                    </div>
+                    <div class="index-column">
+                        <div class="index-item" onclick="navigateToPage(5)">04 الصراع الداخلي</div>
+                        <div class="index-item" onclick="navigateToPage(6)">05 شرح توضيحي</div>
+                        <div class="index-item" onclick="navigateToPage(7)">06 من الوعي إلى الفعل</div>
+                    </div>
+                </div>
+                <div class="index-image-container">
+                    <img src="img2.jpeg" alt="الفهرس">
+                </div>
+            </div>
+        </section>
+
+        <section class="page">
+            <h2>ماهو الضمير؟</h2>
+            <p>الضمير هو ذلك الصوت الهادئ الخفي الذي يعيش بداخلنا، يرشدنا دائما نحو التمييز بين الحق والباطل، ويحثنا على
+                كسر الصمت عندما نرى الآخرين يتعرضون للأذى.</p>
+            <div class="image-placeholder">
+                <img src="img3.jpeg" alt="ماهو الضمير">
+            </div>
+        </section>
+
+        <section class="page">
+            <h2>صوتك الداخلي لا تتجاهله</h2>
+            <p>الضمير هو ذلك الصوت الهادئ الخفي الذي يعيش بداخلنا، يرشدنا دائماً نحو التمييز بين الحق والباطل، ويحثنا
+                على كسر الصمت عندما نرى الآخرين يتعرضون للأذى.</p>
+            <div class="image-placeholder">
+                <img src="img4.jpeg" alt="صوتك الداخلي">
+            </div>
+        </section>
+
+        <section class="page">
+            <h2>علامات يقظة ضمير</h2>
+            <div class="features">
+                <div class="feature-box">
+                    <div class="icon">✨</div>
+                    <div>الميل الدائم نحو فعل الخير ونشر قيم الحق</div>
+                </div>
+                <div class="feature-box">
+                    <div class="icon">🔄</div>
+                    <div>صدق الندم بعد ارتكاب الخطأ والإصرار على التصحيح</div>
+                </div>
+                <div class="feature-box">
+                    <div class="icon">🕊️</div>
+                    <div>الراحة الداخلية والطمأنينة عند اختيار فعل الصواب</div>
+                </div>
+                <div class="feature-box">
+                    <div class="icon">🤝</div>
+                    <div>الشعور العالي بالمسؤولية الأخلاقية تجاه الآخرين</div>
+                </div>
+            </div>
+            <div class="image-placeholder">
+                <img src="img5.jpeg" alt="علامات اليقظة">
+            </div>
+        </section>
+
+        <section class="page">
+            <h2>الصراع الداخلي</h2>
+            <p>تجاهل النداء الداخلي هو أولى خطوات الضياع، استمع إلى تلك الهمسات التي تصحح مسارك قبل أن يصبح الندم هو
+                الصوت الوحيد المسموع، فصوتك الداخلي هو هويتك الحقيقية وقوتك التي لا تقهر أمام المغريات الزائلة.</p>
+            <div class="image-placeholder">
+                <img src="img6.jpeg" alt="الصراع الداخلي">
+            </div>
+        </section>
+
+        <section class="page">
+            <video class="main-video" controls>
+                <source src="video.mp4" type="video/mp4">
+                <source src="video.mov" type="video/quicktime">
+                <source src="video.mkv" type="video/x-matroska">
+                <source src="video.webm" type="video/webm">
+                متصفحك لا يدعم تشغيل هذا الفيديو.
+            </video>
+        </section>
+
+        <section class="page">
+            <h2>من الوعي الى الفعل</h2>
+            <p>الوعي بوجود الخطأ لا يغير الواقع أبداً. النزاهة الحقيقية تبدأ باتخاذ موقف شجاع وفوري، صوتك الصادق قادر
+                على كسر جدار الصمت. خطوة واحدة منك تصنع فرقاً يحمي الآخرين، كن أنت القدوة التي تحرك وعي المجتمع.</p>
+            <div class="features">
+                <div class="feature-box" style="border-top-color: #34495e; width: 140px; padding: 15px;">
+                    <div class="icon" style="color: #34495e; background-color: #f0f3f4;">💡</div>
+                    <b>فكر</b>
+                </div>
+                <div class="feature-box" style="border-top-color: #e74c3c; width: 140px; padding: 15px;">
+                    <div class="icon" style="color: #e74c3c; background-color: #fdedec;">🚀</div>
+                    <b>ابدأ</b>
+                </div>
+                <div class="feature-box" style="border-top-color: #9b59b6; width: 140px; padding: 15px;">
+                    <div class="icon" style="color: #9b59b6; background-color: #f5eef8;">🧘</div>
+                    <b>التأمل</b>
+                </div>
+            </div>
+            <div class="image-placeholder">
+                <img src="img7.jpeg" alt="من الوعي إلى الفعل">
+            </div>
+        </section>
+
+    </div>
+
+    <div class="controls">
+        <button id="prevBtn" onclick="changePage(-1)" disabled>السابق &larr;</button>
+        <button id="nextBtn" onclick="changePage(1)">&rarr; التالي</button>
+    </div>
+
+    <script>
+        var currentPageIndex = 0;
+        var pages = document.querySelectorAll('.page');
+        var navButtons = document.querySelectorAll('.nav-btn');
+        var prevBtn = document.getElementById('prevBtn');
+        var nextBtn = document.getElementById('nextBtn');
+
+        function navigateToPage(index) {
+            pages[currentPageIndex].classList.remove('active');
+            navButtons[currentPageIndex].classList.remove('active');
+
+            currentPageIndex = index;
+
+            pages[currentPageIndex].classList.add('active');
+            navButtons[currentPageIndex].classList.add('active');
+
+            prevBtn.disabled = (currentPageIndex === 0);
+            nextBtn.disabled = (currentPageIndex === pages.length - 1);
+        }
+
+        function changePage(direction) {
+            var newIndex = currentPageIndex + direction;
+            if (newIndex >= 0 && newIndex < pages.length) {
+                navigateToPage(newIndex);
+            }
+        }
+    </script>
+</body>
+
+</html>
